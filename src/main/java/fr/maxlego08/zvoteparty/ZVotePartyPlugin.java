@@ -3,9 +3,11 @@ package fr.maxlego08.zvoteparty;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import com.crescentkingdom.cksmpcore.API.CKSMPCoreAPI;
 import com.tcoded.folialib.FoliaLib;
 import com.tcoded.folialib.impl.PlatformScheduler;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.ServicePriority;
 
 import fr.maxlego08.zvoteparty.api.PlayerManager;
@@ -27,9 +29,12 @@ import fr.maxlego08.zvoteparty.placeholder.VotePartyExpansion;
 import fr.maxlego08.zvoteparty.placeholder.ZPlaceholderApi;
 import fr.maxlego08.zvoteparty.save.Config;
 import fr.maxlego08.zvoteparty.save.MessageLoader;
+import fr.maxlego08.zvoteparty.save.RedisConfiguration;
 import fr.maxlego08.zvoteparty.storage.ZStorageManager;
 import fr.maxlego08.zvoteparty.zcore.ZPlugin;
 import fr.maxlego08.zvoteparty.zcore.enums.EnumInventory;
+import fr.maxlego08.zvoteparty.zcore.logger.Logger;
+import fr.maxlego08.zvoteparty.zcore.logger.Logger.LogType;
 import fr.maxlego08.zvoteparty.zcore.utils.plugins.Metrics;
 import fr.maxlego08.zvoteparty.zcore.utils.plugins.Plugins;
 import fr.maxlego08.zvoteparty.zcore.utils.plugins.VersionChecker;
@@ -92,6 +97,15 @@ public class ZVotePartyPlugin extends ZPlugin {
 
 		this.getSavers().forEach(saver -> saver.load(this.getPersist()));
 
+		try {
+			this.syncRedisFromCKSMPCore();
+		} catch (Exception e) {
+			Logger.info("Could not load Redis settings from CKSMPCore, disabling.", LogType.ERROR);
+			e.printStackTrace();
+			this.getServer().getPluginManager().disablePlugin(this);
+			return;
+		}
+
 		// Load storage
 
 		this.storageManager = new ZStorageManager(Config.storage, this);
@@ -131,6 +145,28 @@ public class ZVotePartyPlugin extends ZPlugin {
 		new Metrics(this, 12543);
 
 		this.postEnable();
+	}
+
+	/**
+	 * Points zVoteParty's Redis connection (host/port/password/database index)
+	 * and pub/sub channel at CKSMPCore's own Redis setup, so every server in the
+	 * network agrees on one Redis instance/namespace instead of each server
+	 * carrying its own (possibly mismatched) redis settings.
+	 */
+	private void syncRedisFromCKSMPCore() {
+		CKSMPCoreAPI api = CKSMPCoreAPI.getInstance();
+		FileConfiguration database = api.getConfigManager().getDatabase();
+
+		String host = database.getString("database.redis.host");
+		int port = database.getInt("database.redis.port");
+		String password = database.getString("database.redis.password");
+		int databaseIndex = database.getInt("database.redis.database", 0);
+		String channelPrefix = database.getString("database.redis.channel-prefix", "");
+
+		Config.redis = new RedisConfiguration(host, port, password, databaseIndex, Config.redis.getPoolConfig());
+		Config.redisChannel = channelPrefix + "zvoteparty";
+
+		Logger.info("Using CKSMPCore's Redis connection (" + host + ":" + port + ")", LogType.SUCCESS);
 	}
 
 	@Override

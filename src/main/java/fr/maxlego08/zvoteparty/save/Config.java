@@ -31,6 +31,9 @@ public class Config implements Saveable {
 	public static long autoSaveSecond = 60 * 15;
 	
 	public static int redisServerAmount = 2;
+	// host/port/password/databaseIndex and redisChannel below are overwritten at
+	// startup from CKSMPCore's database.yml (see ZVotePartyPlugin#syncRedisFromCKSMPCore);
+	// only the pool sizing here is actually honored.
 	public static String redisChannel = "zvoteparty";
 	public static RedisConfiguration redis = new RedisConfiguration("192.168.10.10", 6379, null, 0,
 			new RedisPoolConfiguration(128, 128, 16));
