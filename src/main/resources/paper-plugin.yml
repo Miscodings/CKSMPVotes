@@ -1,0 +1,19 @@
+main: fr.maxlego08.zvoteparty.ZVotePartyPlugin
+name: zVoteParty
+version: '${version}'
+authors:
+  - Maxlego08
+website: https://groupez.dev/resources/zvoteparty.124
+api-version: '1.21'
+folia-supported: true
+
+dependencies:
+  server:
+    CKSMPCore:
+      required: true
+    PlaceholderAPI:
+      required: false
+    Votifier:
+      required: false
+    zMenu:
+      required: false
