@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.249-stable")
 
     // Hard dependency for cross-server sync via CKSMPCore's shared Redis connection.
     // Resolved from mavenLocal: build CKSMPCore first (its Gradle build runs
@@ -69,5 +69,6 @@ tasks.shadowJar {
 }
 
 tasks.jar {
+    archiveClassifier.set("plain") // keep the unshaded jar from overwriting the shaded one
     dependsOn(tasks.shadowJar)
 }
