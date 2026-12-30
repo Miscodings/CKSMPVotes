@@ -20,5 +20,5 @@ rewards: ["$200", "1 Vote Crate Key"]
 limited: {text: "25 Winter Tickets", while: "eventtickets"}
 
 # Under the bar of the vote party, and on the white beam. {need} is votes_needed.
-party-reward: "2 Lunar + 1 random key"
+party-reward: "2 Lunar + 1 random"
 party-note: "Party keys go to online voters at {need} votes"

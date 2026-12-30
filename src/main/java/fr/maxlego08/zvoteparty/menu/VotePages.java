@@ -2,6 +2,7 @@ package fr.maxlego08.zvoteparty.menu;
 
 import com.crescentkingdom.cksmpcore.DialogUI.Align;
 import com.crescentkingdom.cksmpcore.DialogUI.Sheet;
+import com.crescentkingdom.cksmpcore.DialogUI.TextMetrics;
 import net.kyori.adventure.text.event.ClickEvent;
 
 import java.util.List;
@@ -44,7 +45,7 @@ final class VotePages {
 			c.sprite("menu_meter_" + w, x, 133);
 			x += w;
 		}
-		c.text(t.partyReward(), 64, 143, Sheet.SECONDARY, Align.CENTER, true);
+		c.text(TextMetrics.fit(t.partyReward(), 114), 64, 143, Sheet.SECONDARY, Align.CENTER, true);
 
 		c.heading("Vote for us", Sheet.HEADING, t.sites().size() + " sites", Sheet.SECONDARY);
 		for (int i = 0; i < Math.min(SITES, t.sites().size()); i++) {
