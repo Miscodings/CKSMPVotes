@@ -1,0 +1,24 @@
+# /vote as a drawn menu. Off: whatever else answers the commands (DeluxeMenus' vote_menu). Needs the menu art in the pack.
+enabled: false
+commands: [vote, votes, voting]
+
+# Up to 8. A click opens the link in the player's browser. About 16 letters fit on a button.
+sites:
+  - {name: "MC Server List", url: "https://vote.crescentkingdom.com/1"}
+  - {name: "Minecraft Buzz", url: "https://vote.crescentkingdom.com/2"}
+  - {name: "Best MC Servers", url: "https://vote.crescentkingdom.com/3"}
+  - {name: "TopG", url: "https://vote.crescentkingdom.com/4"}
+  - {name: "MC Servers.org", url: "https://vote.crescentkingdom.com/5"}
+  - {name: "Minecraft MP", url: "https://vote.crescentkingdom.com/6"}
+  - {name: "Top MC Servers", url: "https://vote.crescentkingdom.com/7"}
+  - {name: "Planet Minecraft", url: "https://vote.crescentkingdom.com/8"}
+
+# Only what the menu says. What a vote really gives stands in config.yml: change both. Up to 2.
+rewards: ["$200", "1 Vote Crate Key"]
+# An extra for a while, marked as limited. Shown only as long as a reward command in config.yml contains the word after "while",
+# so it leaves the menu by itself when the command is taken out.
+limited: {text: "25 Winter Tickets", while: "eventtickets"}
+
+# Under the bar of the vote party, and on the white beam. {need} is votes_needed.
+party-reward: "2 Lunar + 1 random key"
+party-note: "Party keys go to online voters at {need} votes"

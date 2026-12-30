@@ -23,6 +23,11 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.249-stable")
+    // CKSMPCore's jar bundles an older Adventure; naming Paper's own here puts it first on the classpath.
+    compileOnly("net.kyori:adventure-api")
+    compileOnly("net.kyori:adventure-key")
+    compileOnly("net.kyori:adventure-text-serializer-gson")
+    compileOnly("net.kyori:adventure-text-serializer-plain")
 
     // Hard dependency for cross-server sync via CKSMPCore's shared Redis connection.
     // Resolved from mavenLocal: build CKSMPCore first (its Gradle build runs
@@ -38,7 +43,20 @@ dependencies {
     compileOnly("fr.maxlego08.menu:zmenu-api:1.1.0.0")
     compileOnly("me.clip:placeholderapi:2.11.6")
     compileOnly("commons-lang:commons-lang:2.6")
+
+    testImplementation("io.papermc.paper:paper-api:26.3.build.249-stable")
+    testImplementation("net.kyori:adventure-api") // before CKSMPCore, see above
+    testImplementation("net.kyori:adventure-key")
+    testImplementation("net.kyori:adventure-text-serializer-gson")
+    testImplementation("net.kyori:adventure-text-serializer-plain")
+    testImplementation("com.crescentkingdom:CKSMPCore:1.0.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.13.4")
 }
+
+tasks.test { useJUnitPlatform() }
+
+tasks.compileTestJava { options.encoding = "UTF-8" }
 
 java {
     // Matches CKSMPCore's toolchain (a hard dependency now) so its class files

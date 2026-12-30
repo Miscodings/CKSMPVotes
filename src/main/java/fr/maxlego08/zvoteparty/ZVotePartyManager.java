@@ -54,6 +54,7 @@ public class ZVotePartyManager extends YamlUtils implements VotePartyManager {
             this.loadConfiguration();
             this.plugin.getSavers().forEach(e -> e.load(this.plugin.getPersist()));
             this.plugin.reloadInventories();
+            this.plugin.getVoteMenu().reload();
             message(sender, Message.RELOAD_SUCCESS);
         } catch (Exception e) {
             e.printStackTrace();

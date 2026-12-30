@@ -25,6 +25,7 @@ import fr.maxlego08.zvoteparty.listener.AdapterListener;
 import fr.maxlego08.zvoteparty.listener.listeners.VoteListener;
 import fr.maxlego08.zvoteparty.listener.listeners.VotifierListener;
 import fr.maxlego08.zvoteparty.loader.ZMenuLoader;
+import fr.maxlego08.zvoteparty.menu.VoteMenu;
 import fr.maxlego08.zvoteparty.placeholder.VotePartyExpansion;
 import fr.maxlego08.zvoteparty.placeholder.ZPlaceholderApi;
 import fr.maxlego08.zvoteparty.save.Config;
@@ -51,6 +52,7 @@ public class ZVotePartyPlugin extends ZPlugin {
 	private ZMenuLoader loader;
 	private final VotePartyManager manager = new ZVotePartyManager(this);
 	private StorageManager storageManager;
+	private VoteMenu voteMenu;
 	private static PlatformScheduler scheduler;
 
 	@Override
@@ -116,6 +118,7 @@ public class ZVotePartyPlugin extends ZPlugin {
 		}
 
 		this.manager.loadConfiguration();
+		this.voteMenu = new VoteMenu(this);
 
 		if (Config.enableAutoUpdate) {
 			// Timer timer = new Timer();
@@ -186,6 +189,10 @@ public class ZVotePartyPlugin extends ZPlugin {
 	 */
 	public VotePartyManager getManager() {
 		return manager;
+	}
+
+	public VoteMenu getVoteMenu() {
+		return this.voteMenu;
 	}
 
 	public PlayerManager getPlayerManager() {
