@@ -35,6 +35,7 @@ final class VotePages {
 	static Sheet page(Texts t, long votes, long need, Links links) {
 		Sheet c = new Sheet();
 		c.panels();
+		c.sprite("wiki_stage", 6, 6);
 		c.sprite("shop_art_vote_key", 6, 6);
 		c.bold("Vote party", 7, 121, Sheet.HEADING, Align.LEFT, true);
 		c.bold(Math.min(votes, need) + "/" + need, 121, 121, Sheet.PRIMARY, Align.RIGHT, true);
